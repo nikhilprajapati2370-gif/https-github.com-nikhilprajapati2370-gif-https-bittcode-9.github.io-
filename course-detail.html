@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Course Detail</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"></head><body class="bg-gray-100">
+<header class="bg-blue-600 text-white p-4"><h1 class="text-2xl">Coding Tuition</h1></header>
+<main class="p-6"><div id="course-detail" class="bg-white p-6 rounded shadow"></div></main>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+var queryParams = new URLSearchParams(window.location.search);
+var courseId = queryParams.get("id");
+var courseDetailDiv = document.getElementById("course-detail");
+var db = firebase.firestore();
+if(courseId){
+  db.collection("courses").doc(courseId).get().then(function(doc){
+    if(doc.exists){
+      var course = doc.data();
+      courseDetailDiv.innerHTML = '<h2 class="text-3xl font-bold mb-2">' + course.name + '</h2>'
+      + '<p class="mb-2"><strong>Faculty:</strong> ' + course.faculty + '</p>'
+      + '<p class="mb-2"><strong>Price:</strong> ₹' + course.price + '</p>'
+      + '<p class="mb-4">' + course.description + '</p>'
+      + '<button onclick="enroll(\'' + courseId + '\', ' + course.price + ')" class="bg-blue-600 text-white px-4 py-2 rounded">Enroll Now</button>';
+    } else {
+      courseDetailDiv.innerHTML = "<p>Course not found.</p>";
+    }
+  });
+} else {
+  courseDetailDiv.innerHTML = "<p>No course selected.</p>";
+}
+</script>
+<script src="js/payment.js"></script>
+</body></html>

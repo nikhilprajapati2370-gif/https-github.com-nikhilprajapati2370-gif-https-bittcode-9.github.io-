@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Tuition</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body class="bg-gray-100">
+<header class="bg-blue-600 text-white p-4 flex justify-between">
+    <h1 class="text-2xl font-bold">Coding Tuition</h1>
+    <nav>
+        <a href="index.html" class="px-3">Home</a>
+        <a href="courses.html" class="px-3">Courses</a>
+        <a href="login.html" class="px-3">Login</a>
+    </nav>
+</header>
+
+<main class="p-6">
+    <section class="text-center my-10">
+        <h2 class="text-4xl font-bold mb-4">Available Courses</h2>
+        <p class="text-lg mb-6">C, C++, Java, Python, HTML & more</p>
+        <a href="courses.html" class="bg-blue-600 text-white px-6 py-3 rounded">View Courses</a>
+    </section>
+    <section id="courses-list" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Featured courses will load here from Firestore -->
+    </section>
+</main>
+
+<footer class="bg-gray-800 text-white text-center p-4 mt-10">
+    &copy; 2025 Coding Tuition | All Rights Reserved
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
