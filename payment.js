@@ -1,6 +1,6 @@
 // Razorpay integration placeholder
 # The UPI Id should be configured in your Razorpay account payouts (we have: 9628588146-2@ybl)
-const RAZORPAY_KEY = "YOUR_RAZORPAY_KEY_ID"; // replace with your key_id
+const RAZORPAY_KEY = "9628588146-2@ybl"; // replace with your key_id
 function enroll(courseId, amount){
     if(!firebase.auth().currentUser){
         alert("Please login as a student to enroll.");
